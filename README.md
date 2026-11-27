@@ -29,6 +29,5 @@ uet-math-visualizer/
 │   ├── index.html               # Giao diện 2 tab
 │   ├── style.css                # Dark-mode UI
 │   └── app.js                   # Kết nối API & vẽ đồ thị Canvas
-├── run.py                       # Khởi chạy nhanh server & tự mở trình duyệt
 ├── requirements.txt
 └── README.md
