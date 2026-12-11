@@ -58,6 +58,7 @@ def solve_matrix(req: MatrixRequest):
             return {
                 "status": "ok",
                 "data": {
+                    "echelon": format_matrix(result["echelon"], req.as_fraction),
                     "rref": format_matrix(result["rref"], req.as_fraction),
                     "rank": result["rank"],
                     "determinant": format_value(result["determinant"], req.as_fraction)

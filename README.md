@@ -5,7 +5,7 @@
 ## Tính năng chính
 
 ### 1. Đại số tuyến tính (Tính toán phân số chính xác tuyệt đối)
-* **Phân tích ma trận:** Biến đổi bậc thang rút gọn (RREF), tính hạng (`Rank`) và định thức (`Det`).
+* **Phân tích ma trận:** Biến đổi về dạng bậc thang (REF) và bậc thang rút gọn (RREF), tính hạng (`Rank`) và định thức (`Det`).
 * **Phép toán cơ bản:** Cộng, nhân, chuyển vị ($A^T$) và tìm ma trận nghịch đảo ($A^{-1}$) bằng khử Gauss-Jordan.
 * **Giải hệ phương trình tuyến tính ($Ax = b$):** Phân loại và giải cả 3 trường hợp (vô nghiệm, nghiệm duy nhất, vô số nghiệm biểu diễn theo tham số tự do).
 * **Phân tích & Không gian con:** Phân tích $A = LU$, tìm cơ sở và số chiều của $\ker(A)$, $\text{Im}(A) = \text{Col}(A)$, và $\text{Row}(A)$.

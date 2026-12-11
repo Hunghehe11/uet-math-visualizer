@@ -53,44 +53,54 @@ class Matrix:
         return Matrix([[self.data[j][i] for j in range(self.rows)] for i in range(self.cols)])
 
     def gauss_analysis(self) -> dict:
-        """Phân tích Gauss về dạng bậc thang rút gọn (RREF), hạng(Rank), và định thức(Det)."""
+        """Phân tích Gauss về dạng bậc thang, RREF, hạng và định thức."""
         M = deepcopy(self.data)
         rows, cols = self.rows, self.cols
         pivot_row = 0
         det = 1
+        pivots = []
 
         for col in range(cols):
             if pivot_row >= rows:
                 break
 
-            #Tìm phần tử trụ (pivot) để tránh chia cho 0 và sai số
+            # Tìm phần tử trụ để tránh chia cho 0.
             max_row = max(range(pivot_row, rows), key=lambda r: abs(M[r][col]))
-            if abs(M[max_row][col])  == Fraction(0):
+            if M[max_row][col] == Fraction(0):
                 det = 0
-                continue  # Không có phần tử trụ trong cột này
+                continue
 
             if max_row != pivot_row:
                 M[pivot_row], M[max_row] = M[max_row], M[pivot_row]
-                det *= -1  # Đổi dấu định thức khi hoán đổi hàng
+                det *= -1
 
             pivot_val = M[pivot_row][col]
-            det *= pivot_val  # Cập nhật định thức
+            det *= pivot_val
+            pivots.append((pivot_row, col))
 
-            # Chuẩn hóa hàng trụ để phần tử trụ trở thành 1
-            M[pivot_row] = [val / pivot_val for val in M[pivot_row]]
-
-            #Khử các phần tử dưới và trên hàng trụ
-            for r in range(rows):
-                if r != pivot_row:
-                    factor = M[r][col]
-                    M[r] = [M[r][j] - factor * M[pivot_row][j] for j in range(cols)]
+            # Khử các phần tử bên dưới để tạo dạng bậc thang.
+            for r in range(pivot_row + 1, rows):
+                factor = M[r][col] / pivot_val
+                M[r][col] = Fraction(0)
+                for j in range(col + 1, cols):
+                    M[r][j] -= factor * M[pivot_row][j]
 
             pivot_row += 1
 
-        rref = [[Fraction(0) if abs(val) == Fraction(0) else val for val in row] for row in M]
-        rank = sum(1 for row in rref if any(abs(val) != Fraction(0) for val in row))
+        echelon = deepcopy(M)
+        rref = deepcopy(echelon)
+        for row, col in reversed(pivots):
+            pivot_val = rref[row][col]
+            rref[row] = [val / pivot_val for val in rref[row]]
+            for r in range(row):
+                factor = rref[r][col]
+                for j in range(cols):
+                    rref[r][j] -= factor * rref[row][j]
+
+        rank = len(pivots)
 
         return {
+            "echelon": echelon,
             "rref": rref,
             "rank": rank,
             "determinant": det if self.rows == self.cols else None

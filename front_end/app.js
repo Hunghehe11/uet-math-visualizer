@@ -104,11 +104,12 @@ document.querySelectorAll(".op-btn").forEach((btn) => {
 
       let html = "";
       if (op === "analyze") {
-        const { rref, rank, determinant } = json.data;
+        const { echelon, rref, rank, determinant } = json.data;
         html += `<div style="margin-bottom: 0.75rem;">
           <span class="badge">Hạng (Rank): ${rank}</span>
           <span class="badge">Định thức (Det): ${determinant === null ? "Không xác định (không vuông)" : determinant}</span>
         </div>`;
+        html += createMatrixTableHTML(echelon, "Dạng bậc thang (REF):");
         html += createMatrixTableHTML(rref, "Dạng bậc thang rút gọn (RREF):");
       } else if (op === "lu") {
         html += `<div style="display: flex; flex-wrap: wrap; gap: 2rem;">
